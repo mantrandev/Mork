@@ -26,6 +26,9 @@ struct RepositoryManagerScreen: View {
                     SidebarWindowFrame()
                         .padding(Metrics.Sidebar.windowInset)
                         .accessibilityHidden(true)
+                    WindowDragArea()
+                        .frame(height: Metrics.Toolbar.bandHeight - Metrics.Spacing.s)
+                        .frame(maxHeight: .infinity, alignment: .top)
                 }
         } main: {
             VStack(spacing: 0) {
