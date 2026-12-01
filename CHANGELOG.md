@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.0.10 (2026-12-01)
+
+### Window
+
+- Double-click the empty area above the sidebar to zoom or restore the window, the same as the toolbar. Drag it to move the window.
+
 ## v0.0.9 (2026-11-26)
 
 ### History
