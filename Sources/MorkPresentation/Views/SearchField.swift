@@ -70,6 +70,8 @@ private struct SearchTextField: NSViewRepresentable {
         (field.cell as? NSSearchFieldCell)?.searchButtonCell = nil
         field.sendsSearchStringImmediately = true
         field.delegate = context.coordinator
+        field.target = context.coordinator
+        field.action = #selector(Coordinator.searchChanged(_:))
         field.onFocusChange = { [coordinator = context.coordinator] in coordinator.focusChanged($0) }
         field.setAccessibilityIdentifier(identifier)
         field.setContentHuggingPriority(.defaultLow, for: .horizontal)
@@ -98,6 +100,11 @@ private struct SearchTextField: NSViewRepresentable {
 
         func controlTextDidChange(_ notification: Notification) {
             guard let field = notification.object as? NSSearchField else { return }
+            text.wrappedValue = field.stringValue
+        }
+
+        @objc func searchChanged(_ field: NSSearchField) {
+            guard text.wrappedValue != field.stringValue else { return }
             text.wrappedValue = field.stringValue
         }
 
