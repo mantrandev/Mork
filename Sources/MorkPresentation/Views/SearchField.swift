@@ -41,16 +41,7 @@ struct FieldChrome: ViewModifier {
         let shape = RoundedRectangle(cornerRadius: Metrics.Radius.control, style: .continuous)
         content
             .background(Palette.Surface.window.color, in: shape)
-            .overlay(shape.strokeBorder(Palette.Surface.borderStrong.color, lineWidth: Metrics.Line.hairline))
-            .overlay {
-                if isFocused {
-                    RoundedRectangle(cornerRadius: Metrics.Radius.control + Metrics.Control.focusRing, style: .continuous)
-                        .strokeBorder(Palette.Accent.glow.color.opacity(Palette.Ink.focusRing), lineWidth: Metrics.Control.focusRing)
-                        .padding(-Metrics.Control.focusRing)
-                        .allowsHitTesting(false)
-                        .accessibilityHidden(true)
-                }
-            }
+            .overlay(shape.strokeBorder((isFocused ? Palette.Accent.glow : Palette.Surface.borderStrong).color, lineWidth: Metrics.Line.hairline))
     }
 }
 

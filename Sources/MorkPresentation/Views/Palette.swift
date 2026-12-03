@@ -126,6 +126,5 @@ enum Palette {
         static let hover: Double = 0.07
         static let selection: Double = 0.08
         static let laneFill: Double = 0.12
-        static let focusRing: Double = 0.45
     }
 }
