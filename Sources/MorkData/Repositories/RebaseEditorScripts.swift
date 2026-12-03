@@ -4,6 +4,7 @@ import Foundation
 struct RebaseEditorScripts: Sendable {
     static let messagesFolder = "mork-messages"
     static let editorName = "mork-rebase-editor.sh"
+    static let commentChar = "\u{1}"
 
     private static let editorScript = """
     state=$(git rev-parse --git-path rebase-merge) || exit 0
@@ -31,7 +32,7 @@ struct RebaseEditorScripts: Sendable {
         let editor = directory.appendingPathComponent(Self.editorName)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         try Data(Self.editorScript.utf8).write(to: editor, options: .atomic)
-        return ["GIT_EDITOR": Self.command(running: editor)]
+        return ProcessRunner.configEnvironment([("core.commentChar", Self.commentChar)]).merging(["GIT_EDITOR": Self.command(running: editor)]) { _, new in new }
     }
 
     func writePlan(_ todo: RebaseTodo) throws -> URL {
