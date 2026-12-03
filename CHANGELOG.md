@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.0.11 (2026-12-03)
+
+### Interactive rebase
+
+- When a squash melds into a reworded commit, the Reword form shows the combined message: the commit's own message followed by each squashed message. Fixup messages are left out, as git does.
+- An edited Reword message is now the final message of that commit. Before, git appended the squashed messages after it.
+- Message lines that start with `#`, such as `#123 is fixed`, are kept. Before, git removed them on reword, squash, and when continuing a pick after a conflict.
+
+### Search
+
+- The clear button (×) in search fields empties the filter. Before, the old text came back.
+
 ## v0.0.10 (2026-12-01)
 
 ### Window
