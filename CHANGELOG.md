@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.0.12 (2026-12-03)
+
+### Search
+
+- The clear button (×) in search fields now empties the filter. In v0.0.11 clicking it still did nothing.
+- Press Escape in a search field to clear it.
+
+### Text fields
+
+- A focused text field shows a thin accent border instead of the thick focus ring.
+
 ## v0.0.11 (2026-12-03)
 
 ### Interactive rebase
