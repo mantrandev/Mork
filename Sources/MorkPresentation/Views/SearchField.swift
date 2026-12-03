@@ -14,6 +14,19 @@ struct SearchField: View {
                 .foregroundStyle(Palette.Text.tertiary.color)
                 .accessibilityHidden(true)
             SearchTextField(prompt: prompt, text: $text, identifier: identifier, isFocused: $isFocused)
+            if !text.isEmpty {
+                Button { text = "" } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .font(.system(size: Metrics.Control.fieldGlyph))
+                        .frame(height: Metrics.Control.searchField)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .foregroundStyle(Palette.Text.tertiary.color)
+                .help("Clear")
+                .accessibilityLabel("Clear")
+                .accessibilityIdentifier("\(identifier).clear")
+            }
         }
         .padding(.horizontal, Metrics.Spacing.s)
         .frame(height: Metrics.Control.searchField)
@@ -68,10 +81,9 @@ private struct SearchTextField: NSViewRepresentable {
         field.backgroundColor = .clear
         field.focusRingType = .none
         (field.cell as? NSSearchFieldCell)?.searchButtonCell = nil
+        (field.cell as? NSSearchFieldCell)?.cancelButtonCell = nil
         field.sendsSearchStringImmediately = true
         field.delegate = context.coordinator
-        field.target = context.coordinator
-        field.action = #selector(Coordinator.searchChanged(_:))
         field.onFocusChange = { [coordinator = context.coordinator] in coordinator.focusChanged($0) }
         field.setAccessibilityIdentifier(identifier)
         field.setContentHuggingPriority(.defaultLow, for: .horizontal)
@@ -103,9 +115,10 @@ private struct SearchTextField: NSViewRepresentable {
             text.wrappedValue = field.stringValue
         }
 
-        @objc func searchChanged(_ field: NSSearchField) {
-            guard text.wrappedValue != field.stringValue else { return }
-            text.wrappedValue = field.stringValue
+        func control(_ control: NSControl, textView: NSTextView, doCommandBy selector: Selector) -> Bool {
+            guard selector == #selector(NSResponder.cancelOperation(_:)), !text.wrappedValue.isEmpty else { return false }
+            text.wrappedValue = ""
+            return true
         }
 
         func focusChanged(_ focused: Bool) {
