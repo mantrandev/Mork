@@ -31,8 +31,8 @@ public struct RebaseMessageDraft: Identifiable, Equatable, Sendable {
     public var subject: String
     public var description: String
 
-    init(step: RebaseStep) {
-        let lines = step.message.split(maxSplits: 1, omittingEmptySubsequences: false, whereSeparator: \.isNewline)
+    init(step: RebaseStep, message: String) {
+        let lines = message.split(maxSplits: 1, omittingEmptySubsequences: false, whereSeparator: \.isNewline)
         stepID = step.id
         shortHash = step.commit.shortHash
         previousAction = step.action
@@ -177,7 +177,9 @@ public final class InteractiveRebaseViewModel: Identifiable {
     public func setAction(_ action: RebaseAction, for id: RebaseStep.ID) {
         guard let index = index(of: id) else { return }
         if action == .reword {
-            messageDraft = RebaseMessageDraft(step: steps[index])
+            let step = steps[index]
+            let message = step.message == step.originalMessage ? RebaseTodoBuilder.combinedMessage(at: index, in: steps) : step.message
+            messageDraft = RebaseMessageDraft(step: step, message: message)
         }
         steps[index].action = action
     }
