@@ -178,7 +178,7 @@ public final class InteractiveRebaseViewModel: Identifiable {
         guard let index = index(of: id) else { return }
         if action == .reword {
             let step = steps[index]
-            let message = step.message == step.originalMessage ? RebaseTodoBuilder.combinedMessage(at: index, in: steps) : step.message
+            let message = step.isMessageEdited ? step.message : RebaseTodoBuilder.combinedMessage(at: index, in: steps)
             messageDraft = RebaseMessageDraft(step: step, message: message)
         }
         steps[index].action = action
