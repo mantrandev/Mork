@@ -33,7 +33,10 @@ public struct RebaseStep: Identifiable, Hashable, Sendable {
     public let commit: Commit
     public let originalMessage: String
     public var action: RebaseAction
-    public var message: String
+    public var message: String {
+        didSet { isMessageEdited = true }
+    }
+    public private(set) var isMessageEdited = false
 
     public init(commit: Commit, originalMessage: String) {
         self.commit = commit

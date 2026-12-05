@@ -15,7 +15,7 @@ public enum RebaseTodoBuilder {
                 let message = step.message.trimmingCharacters(in: .whitespacesAndNewlines)
                 guard !message.isEmpty else { throw RebaseError.emptyRewordMessage(subject: step.commit.subject) }
                 messages[step.commit.hash] = message
-                if step.message != step.originalMessage {
+                if step.isMessageEdited {
                     for melded in meldedIndices(after: index, in: steps) {
                         messages[steps[melded].commit.hash] = message
                     }
