@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.0.13 (2026-12-23)
+
+### Git Console
+
+- An open Git Console no longer keeps one CPU core busy. With a mouse connected, it reloaded its rows forever, even when nothing was running.
+
+### Interactive rebase
+
+- Clearing the squashed part of a combined message in the Reword form now keeps only the commit's own message. Before, git added the cleared text back.
+
 ## v0.0.12 (2026-12-03)
 
 ### Search
