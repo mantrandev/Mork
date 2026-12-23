@@ -45,7 +45,7 @@ struct ConsoleTable: NSViewRepresentable {
         let scroll = NSScrollView()
         scroll.documentView = table
         scroll.hasVerticalScroller = true
-        scroll.autohidesScrollers = true
+        scroll.autohidesScrollers = false
         scroll.drawsBackground = false
         scroll.setAccessibilityIdentifier("console.list")
         context.coordinator.table = table
